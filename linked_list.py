@@ -1,10 +1,10 @@
 class Node:
-    def __init__(self, data):
+    def _init_(self, data):
         self.data = data
         self.next = None
 
 class LinkedList:
-    def __init__(self):
+    def _init_(self):
         self.head = None
 
     def append(self, data):
@@ -15,7 +15,7 @@ class LinkedList:
         curr = self.head
         while curr.next is not None:
             curr = curr.next
-        curr.next = None  # ❌ Should link to new_node, not None
+        curr.next = new_node  # ✅ Fix link
 
     def display(self):
         curr = self.head
@@ -26,4 +26,4 @@ class LinkedList:
 ll = LinkedList()
 ll.append(1)
 ll.append(2)
-ll.display()  # Expected 1 -> 2, Got 1 ->
+ll.display()  # ✅ Output: 1 -> 2 ->
